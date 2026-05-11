@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title> Happy Birthday 🎂</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #ffe4ec, #ffd6e8);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        h1 {
+            color: #c2185b;
+            font-size: 32px;
+        }
+
+        img {
+            width: 140px;
+            margin: 20px;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.2s;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+        @keyframes floatPhoto {
+  0% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-10px) scale(1.05); }
+  100% { transform: translateY(0px) scale(1); }
+}
+        .yes {
+            background-color: #28a745;
+            color: white;
+            font-size: 22px;
+        }
+
+        .no {
+            background-color: #dc3545;
+            color: white;
+            position: absolute;
+        }
+    </style>
+</head>
+
+<body>
+        <div id="mainContent" style="display:none;">
+    <h1 id="question">Happpyyy Birthdayyy Mounika garu 🎂 !! <br> So Will you be my besttt friend andi?<span id="name"></span></h1>
+
+    <img id="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" style="width:400px;margin:20px; border-radius:12px;">
+
+    <div class="buttons">
+        <button class="yes" id="yesBtn" onclick="sayYes()">Yes</button>
+        <button class="no" id="noBtn" onmouseover="moveNo()">No</button>
+    </div>
+
+    <script>
+        let messages = [
+            "Are you really going to say no to me? 😌",
+            "Think again… I’m kinda cute though 😏",
+            "Please amma, Maa amma kadha 😢",
+            "Miru manchi varu natho vuntaru😁",
+            "Yaar don't make me overthink !😒",
+            "don’t break my heart ji 🥺",
+            "Last chance yaar😭"
+        ];
+
+        let index = 0;
+        let yesSize = 22;
+
+        function moveNo() {
+            const noBtn = document.getElementById("noBtn"); 
+            const yesBtn = document.getElementById("yesBtn");
+
+            // move NO button randomly
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+
+            // change text
+            if (index < messages.length) {
+                noBtn.innerText = messages[index];
+                index++;
+            }
+
+            // increase YES button size
+            yesSize += 10;
+            yesBtn.style.fontSize = yesSize + "px";
+            yesBtn.style.padding = (yesSize / 2) + "px " + yesSize + "px";
+        }
+
+        function sayYes() {
+            document.body.innerHTML = `
+    <div style="text-align:center">
+      <h1 style="color:#c2185b;">I knew it… you can’t resist me 😏💖</h1>
+      <h2>So whatever 😌,once again Happy birthday Mounika ji ❤️</h2>
+    <img src="photo1.jpg" style="width:275px; margin:20px; border-radius:18px;box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+      <h2>Hope you stay with me till my last breath ❤️</h2>
+    </div>
+     `;
+     setTimeout(() => {
+                document.querySelector('img[src="photo1.jpg"]').style.transform = "scale(1.05)";
+            }, 600);
+     showRandomPhotos();
+        
+
+     function showRandomPhotos() {
+                const photos = ["photo2.jpg", "photo3.jpg"];
+
+                photos.forEach((photo, index) => {
+                    let img = document.createElement("img");
+                    img.src = photo;
+
+                    img.style.position = "fixed";
+                    img.style.width = "240px";
+                    img.style.borderRadius = "15px";
+                    img.style.boxShadow = "0 10px 25px rgba(0,0,0,0.25)";
+                    img.style.top = "50%";
+
+                    // initial position (left / right)
+                    if (index === 0) {
+                        img.style.left = "3vw";
+                    } else {
+                        img.style.right = "3vw";
+                    }
+
+                    // start state
+                    img.style.transform = "translateY(-50%) scale(0.9)";
+                    img.style.opacity = "0";
+
+                    // smooth animation
+                    img.style.transition = "all 1.2s ease";
+
+                    document.body.appendChild(img);
+
+                    // fade in first
+                    setTimeout(() => {
+                        img.style.opacity = "1";
+                        img.style.transform = "translateY(-50%) scale(1)";
+                    }, 200);
+
+                    // 👇 move toward center
+                    setTimeout(() => {
+                        if (index === 0) {
+                            img.style.left = "20vw"; // move from left → center
+                        } else {
+                            img.style.right = "20vw"; // move from right → center
+                        }
+                    }, 600);
+                });
+            }
+            // confetti effect
+            for (let i = 0; i < 80; i++) {
+                let confetti = document.createElement("div");
+
+                confetti.style.position = "fixed";
+                confetti.style.width = "8px";
+                confetti.style.height = "8px";
+                confetti.style.background = ["#ff4d6d", "#ffd60a", "#4cc9f0", "#80ed99", "#c77dff"][Math.floor(Math.random() * 5)];
+
+                // start from center
+                confetti.style.left = "50%";
+                confetti.style.top = "50%";
+
+                // random direction
+                let angle = Math.random() * 2 * Math.PI;
+                let distance = Math.random() * 300 + 100;
+
+                let x = Math.cos(angle) * distance;
+                let y = Math.sin(angle) * distance;
+
+                confetti.animate([
+                    { transform: "translate(0,0)", opacity: 1 },
+                    { transform: `translate(${x}px, ${y}px)`, opacity: 0 }
+                ], {
+                    duration: 1200,
+                    easing: "ease-out"
+                });
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 1200);
+            }
+            for (let i = 0; i < 20; i++) {
+                let heart = document.createElement("div");
+                heart.innerText = "💖";
+                heart.style.position = "fixed";
+                heart.style.left = "50%";
+                heart.style.top = "50%";
+                heart.style.fontSize = "20px";
+
+                let x = (Math.random() - 0.5) * 300;
+                let y = (Math.random() - 0.5) * 300;
+
+                heart.animate([
+                    { transform: "translate(0,0)", opacity: 1 },
+                    { transform: `translate(${x}px, ${y}px)`, opacity: 0 }
+                ], { duration: 1000 });
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 1000);
+            }
+            }
+        </script>
+    </div>
+
+    <script>
+            let password = "24/06/04";
+
+            let userInput = prompt("Enter password to open 💌");
+
+            if (userInput === password) {
+                document.getElementById("mainContent").style.display = "none";
+                document.body.innerHTML += `
+<div class="surpriseScreen" style="
+height:100vh;
+width:100%;
+position:fixed;
+top:0;
+left:0;
+z-index:9999;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(to right, #ffe4ec, #ffd6e8);
+overflow:hidden;
+font-family:Arial;
+">
+
+<h1 id="birthdayText" style="
+font-size:65px;
+color:#c2185b;
+opacity:0;
+transform:scale(0.5);
+transition:1s;
+">
+Happiesttt Birthdayyyy Myyy Mounikaaa ji💖
+</h1>
+
+<p style="
+font-size:24px;
+color:#555;
+margin-top:10px;
+opacity:0;
+transition:1.5s;
+" id="subText">
+A tiny surprise made with lots of affection 😌✨
+</p>
+
+</div>
+`;
+
+                setTimeout(() => {
+                    document.getElementById("birthdayText").style.opacity = "1";
+                    document.getElementById("birthdayText").style.transform = "scale(1)";
+
+                    document.getElementById("subText").style.opacity = "1";
+                }, 200);
+
+                setTimeout(() => {
+
+                    document.querySelector(".surpriseScreen").remove();
+
+                    document.getElementById("mainContent").style.display = "block";
+
+                }, 4000);
+            } else {
+                document.body.innerHTML = `
+<h2 style="text-align:center; margin-top:100px; font-family:Arial; color:#c2185b;">
+    Ayyooo Wrong password ah Cutie💌? <br><br>
+    You know Only special people can enter my heart 😌 💖
+</h2>
+`;
+            }
+            </script>
+</body>
+</html>
